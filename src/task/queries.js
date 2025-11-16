@@ -1,4 +1,3 @@
-// src/task/queries.js
 // Expose generated queries (findById, findMany).
 import { TaskTC } from "./types.js";
 

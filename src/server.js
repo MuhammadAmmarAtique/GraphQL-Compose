@@ -1,5 +1,5 @@
 // Main server — builds schemaComposer, adds task fields and starts Apollo Server. This uses apollo-server which
-// includes a GraphQL Playground/Sandbox with subscription support.
+// includes a GraphQL Playground/Sandbox.
 
 // src/server.js
 import { ApolloServer } from "apollo-server";
@@ -7,12 +7,11 @@ import { schemaComposer } from "graphql-compose";
 import { connectMongo } from "./databases/mongoose.js";
 
 // Import Task module
-import { queries, mutations, subscriptions } from "./task/index.js";
+import { queries, mutations } from "./task/index.js";
 
 // Add fields
 schemaComposer.Query.addFields(queries);
 schemaComposer.Mutation.addFields(mutations);
-schemaComposer.Subscription.addFields(subscriptions);
 
 // Build the executable schema
 const schema = schemaComposer.buildSchema();
@@ -31,7 +30,7 @@ async function start() {
   const { url } = await server.listen({ port: 4000 });
   console.log(`🚀 Server ready at ${url}`);
   console.log(
-    `▶ Open the GraphQL Sandbox at ${url} and try queries, mutations and subscriptions.`
+    `▶ Open the GraphQL Sandbox at ${url} and try queries & mutations.`
   );
 }
 

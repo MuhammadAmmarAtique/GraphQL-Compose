@@ -1,5 +1,3 @@
-// src/databases/mongoose.js
-// Helper to connect to MongoDB and export mongoose instance.
 import { connect } from "mongoose";
 
 export async function connectMongo(uri) {
@@ -7,7 +5,7 @@ export async function connectMongo(uri) {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   });
-  console.log("✅ Connected to MongoDB");
+  console.log("Connected to MongoDB");
 }
 
  

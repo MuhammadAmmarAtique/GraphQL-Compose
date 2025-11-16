@@ -1,5 +1,4 @@
-// src/task/schema.js
-// Simple Mongoose schema for Task:
+// Simple Mongoose schema for Task
 import mongoose from "mongoose";
 
 const { Schema } = mongoose;
